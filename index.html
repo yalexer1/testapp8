@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Tenshi - Crash Game</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1"></script>
+</head>
+<body>
+    <div id="splash-screen">
+        <div id="splash-animation"></div>
+    </div>
+
+    <div id="app">
+        <!-- Верхняя панель -->
+        <div class="top-bar">
+            <button class="settings-button" id="settingsButton">
+                <svg viewBox="0 0 50 50" width="28" height="28">
+                    <path d="M47.16,21.221l-5.91-0.966c-0.346-1.186-0.819-2.326-1.411-3.405l3.45-4.917c0.279-0.397,0.231-0.938-0.112-1.282 l-3.889-3.887c-0.347-0.346-0.893-0.391-1.291-0.104l-4.843,3.481c-1.089-0.602-2.239-1.08-3.432-1.427l-1.031-5.886 C28.607,2.35,28.192,2,27.706,2h-5.5c-0.49,0-0.908,0.355-0.987,0.839l-0.956,5.854c-1.2,0.345-2.352,0.818-3.437,1.412l-4.83-3.45 c-0.399-0.285-0.942-0.239-1.289,0.106L6.82,10.648c-0.343,0.343-0.391,0.883-0.112,1.28l3.399,4.863 c-0.605,1.095-1.087,2.254-1.438,3.46l-5.831,0.971c-0.482,0.08-0.836,0.498-0.836,0.986v5.5c0,0.485,0.348,0.9,0.825,0.985 l5.831,1.034c0.349,1.203,0.831,2.362,1.438,3.46l-3.441,4.813c-0.284,0.397-0.239,0.942,0.106,1.289l3.888,3.891 c0.343,0.343,0.884,0.391,1.281,0.112l4.87-3.411c1.093,0.601,2.248,1.078,3.445,1.424l0.976,5.861C21.3,47.647,21.717,48,22.206,48 h5.5c0.485,0,0.9-0.348,0.984-0.825l1.045-5.89c1.199-0.353,2.348-0.833,3.43-1.435l4.905,3.441 c0.398,0.281,0.938,0.232,1.282-0.111l3.888-3.891c0.346-0.347,0.391-0.894,0.104-1.292l-3.498-4.857 c0.593-1.08,1.064-2.222,1.407-3.408l5.918-1.039c0.479-0.084,0.827-0.5,0.827-0.985v-5.5C47.999,21.718,47.644,21.3,47.16,21.221z M25,32c-3.866,0-7-3.134-7-7c0-3.866,3.134-7,7-7s7,3.134,7,7C32,28.866,28.866,32,25,32z"></path>
+                </svg>
+            </button>
+
+            <div class="balance-container">
+                <div class="coin-icon">
+                    <svg viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(0.000000,1920.000000) scale(0.100000,-0.100000)" fill="#2A7DE1" stroke="none">
+                            <path d="M9230 15348 c-41 -4 -160 -18 -265 -29 -252 -28 -463 -65 -807 -144
+-60 -13 -220 -60 -323 -93 -512 -168 -969 -391 -1440 -705 -223 -149 -566
+-415 -559 -435 2 -7 -1 -10 -7 -7 -5 4 -31 -12 -57 -36 -426 -386 -807 -839
+-1056 -1255 -17 -27 -54 -89 -84 -139 -101 -167 -299 -571 -368 -748 -20 -51
+-41 -105 -49 -122 -47 -110 -154 -444 -190 -595 -95 -398 -139 -680 -169
+-1075 -2 -27 -7 -57 -10 -66 -14 -32 0 -648 17 -799 83 -714 212 -1228 449
+-1780 196 -457 540 -1016 862 -1398 123 -146 207 -237 407 -441 228 -233 630
+-551 932 -738 20 -13 54 -34 75 -47 118 -74 219 -131 407 -226 597 -304 1179
+-486 1810 -564 110 -14 261 -33 335 -43 196 -25 722 -25 950 0 325 36 586 78
+818 133 56 13 113 26 125 28 159 30 676 207 892 306 649 295 1210 680 1719
+1180 213 210 370 385 360 402 -4 6 -3 8 4 5 29 -18 358 433 541 741 392 659
+664 1453 760 2218 39 308 46 418 46 729 0 380 -29 686 -100 1060 -43 223 -75
+360 -126 540 -73 256 -218 651 -232 632 -6 -8 -7 -6 -3 6 3 9 -6 43 -20 75
+-54 121 -208 425 -261 514 -30 51 -67 113 -81 138 -49 87 -272 411 -363 527
+-105 135 -220 273 -294 353 -91 100 -409 415 -490 486 -104 92 -311 260 -344
+278 -9 5 -25 18 -36 28 -27 26 -274 194 -370 253 -317 193 -617 342 -925 459
+-69 26 -145 56 -170 66 -53 21 -286 94 -385 121 -383 104 -716 162 -1200 208
+-129 13 -617 12 -725 -1z m834 -503 c311 -27 615 -84 949 -176 98 -27 184 -46
+190 -42 7 3 8 2 4 -2 -4 -5 48 -28 115 -51 204 -70 236 -83 418 -166 423 -192
+757 -393 1107 -665 58 -45 110 -80 114 -77 5 3 7 -1 5 -8 -3 -7 31 -42 76 -78
+207 -166 642 -633 788 -846 8 -12 58 -84 111 -160 437 -632 724 -1349 858
+-2141 76 -447 82 -1094 15 -1573 -57 -409 -202 -936 -353 -1280 -77 -178 -106
+-241 -161 -350 -158 -315 -428 -731 -619 -955 -24 -27 -52 -61 -63 -75 -73
+-88 -183 -206 -322 -344 -464 -458 -946 -787 -1556 -1064 -134 -61 -432 -178
+-465 -182 -3 0 -24 -8 -47 -16 -71 -25 -385 -111 -511 -139 -382 -85 -642
+-110 -1127 -110 -468 0 -722 26 -1110 111 -123 27 -437 113 -508 138 -23 8
+-43 15 -45 15 -4 0 -26 8 -192 69 -842 314 -1611 867 -2211 1592 -275 331
+-555 784 -726 1175 -22 49 -46 104 -53 120 -147 326 -305 900 -359 1300 -37
+279 -41 343 -40 745 0 467 15 632 85 990 66 335 210 811 314 1035 7 17 31 71
+53 120 144 328 340 661 586 995 226 307 529 626 865 910 138 117 482 360 636
+450 22 12 83 48 135 78 52 31 171 92 263 137 92 44 164 85 160 90 -4 4 -2 5 5
+1 7 -4 38 5 70 19 81 37 291 118 394 151 48 15 84 32 81 38 -3 5 -1 6 5 2 6
+-3 67 9 135 29 290 81 504 127 742 159 66 9 136 19 155 21 19 3 96 8 170 11
+74 4 137 9 140 12 5 5 652 -6 724 -13z"/>
+                            <path d="M7819 11539 c-424 -62 -675 -499 -523 -908 14 -35 75 -152 138 -260
+62 -108 184 -320 271 -471 87 -151 219 -381 293 -510 201 -350 971 -1696 1193
+-2085 134 -234 208 -354 239 -385 49 -49 99 -70 170 -70 113 0 179 52 276 220
+33 58 103 177 154 265 51 88 101 174 110 190 9 17 153 264 320 550 166 286
+440 756 608 1045 167 289 360 620 427 735 68 116 171 293 231 395 189 324 211
+381 221 560 20 359 -199 654 -537 725 -62 13 -299 15 -1803 14 -953 -1 -1757
+-5 -1788 -10z m1531 -1984 c0 -822 -3 -1495 -7 -1495 -5 0 -53 80 -109 178
+-257 451 -1127 1969 -1338 2332 -91 158 -138 248 -142 277 -11 77 29 152 100
+184 39 18 82 19 769 19 l727 0 0 -1495z m2019 1462 c52 -35 80 -92 81 -163 0
+-72 -15 -108 -115 -279 -49 -83 -97 -166 -108 -185 -26 -46 -321 -553 -407
+-700 -37 -63 -93 -160 -125 -215 -32 -55 -88 -152 -125 -215 -37 -63 -93 -160
+-125 -215 -32 -55 -88 -152 -125 -215 -88 -150 -276 -472 -309 -531 -83 -145
+-147 -249 -153 -249 -5 0 -8 675 -8 1500 l0 1500 738 -2 738 -3 43 -28z"/>
+                        </g>
+                    </svg>
+                </div>
+                <span class="balance-amount" id="balanceDisplay">0.00</span>
+                <button class="ton-add-button" id="tonAddButton">
+                    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M256 8C119 8 8 119 8 256s111 248 248 248 248-111 248-248S393 8 256 8zm144 276c0 6.6-5.4 12-12 12h-92v92c0 6.6-5.4 12-12 12h-56c-6.6 0-12-5.4-12-12v-92h-92c-6.6 0-12-5.4-12-12v-56c0-6.6 5.4-12 12-12h92v-92c0-6.6 5.4-12 12-12h56c6.6 0 12 5.4 12 12v92h92c6.6 0 12 5.4 12 12v56z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="screens-container">
+            <!-- Экран Кейсы (Coming Soon) -->
+            <div class="screen" id="cases-screen">
+                <div class="screen-content coming-soon-content">
+                    <div class="coming-soon-icon">?</div>
+                    <h2 class="coming-soon-title">Кейсы</h2>
+                    <p class="coming-soon-text">Coming soon</p>
+                    <p class="coming-soon-description">Новые функции уже в разработке</p>
+                </div>
+            </div>
+
+            <!-- Экран Игра (Crash) -->
+            <div class="screen" id="game-screen">
+                <div class="screen-content game-screen">
+                    <div class="game-status" id="gameStatus">
+                        <span class="status-text">Ожидание следующего раунда</span>
+                    </div>
+                    
+                    <div class="multiplier-container">
+                        <div class="multiplier" id="multiplier">1.00x</div>
+                        <div class="multiplier-trend" id="multiplierTrend">→</div>
+                    </div>
+                    
+                    <div class="graph-container" id="graphContainer">
+                        <canvas id="crashGraph" width="300" height="100"></canvas>
+                    </div>
+                    
+                    <div class="players-section">
+                        <h3 class="players-title">Игроки сейчас</h3>
+                        <div class="players-list" id="playersList">
+                            <div class="player-item-placeholder">Пока нет игроков</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bet-panel">
+                        <div class="bet-amount">
+                            <span class="bet-label">Сумма ставки</span>
+                            <div class="bet-controls">
+                                <button class="bet-btn" id="decreaseBet">−</button>
+                                <input type="number" id="betInput" class="bet-input" value="10" min="1" max="10000">
+                                <button class="bet-btn" id="increaseBet">+</button>
+                            </div>
+                        </div>
+                        
+                        <div class="auto-cashout">
+                            <label class="auto-label">
+                                <span class="toggle-switch">
+                                    <input type="checkbox" id="autoCashoutCheck">
+                                    <span class="toggle-slider"></span>
+                                </span>
+                                <span class="auto-text">Авто-кэш на</span>
+                            </label>
+                            <input type="number" id="autoCashoutInput" class="auto-input" value="2.0" min="1.01" step="0.1">
+                        </div>
+                        
+                        <button class="action-btn" id="gameActionBtn">
+                            <span id="actionBtnText">Сделать ставку</span>
+                        </button>
+                    </div>
+                    
+                    <div class="game-hash-text" id="gameHashContainer" style="display: none;">
+                        <span class="hash-label">hash:</span>
+                        <span class="hash-value" id="gameHashValue">-</span>
+                        <span class="hash-copy" id="copyHashBtn" title="Копировать хэш">📋</span>
+                    </div>
+                    
+                    <div class="history-section">
+                        <h3 class="history-title">История</h3>
+                        <div class="history-pills" id="historyPills"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Экран Профиль -->
+            <div class="screen" id="profile-screen">
+                <div class="screen-content profile-content">
+                    <div class="profile-avatar" id="profileAvatar">
+                        <img id="avatarImage" src="" alt="Avatar" style="display: none;">
+                        <span id="avatarPlaceholder"></span>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <div class="info-item">
+                            <span class="info-label">Имя</span>
+                            <span class="info-value" id="profileName">Загрузка...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">ID Telegram</span>
+                            <span class="info-value" id="profileId">Загрузка...</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Уровень</span>
+                            <span class="info-value" id="profileLevel">1</span>
+                            <span id="ratingBadge" class="rating-badge" style="display: none;">⚠️</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Баланс TON</span>
+                            <span class="info-value" id="profileBalance">0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="level-progress">
+                        <div class="progress-label">
+                            <span>Прогресс</span>
+                            <span id="expDisplay">0/100</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Нижняя навигация (редизайн) -->
+        <div class="bottom-nav">
+            <div class="nav-item" data-screen="cases">
+                <div class="nav-icon">
+                    <svg enable-background="new 0 0 60 60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+                        <path d="m50.1572266 16.0537109h-6.6350708c.31073-1.0918579-.0336304-2.5028687-1.0498657-4.2078247-.982666-1.6377563-2.2508545-2.486084-3.7878418-2.536438h-.1344604c-3.4519043 0-7.038147 4.1742554-8.5499878 6.1563721-1.5117798-1.9821167-5.0980835-6.1563721-8.5499878-6.1563721h-.1343994c-1.5369873.050354-2.8052368.8986816-3.7878418 2.536438-1.0162964 1.7049561-1.3606567 3.1159668-1.0498657 4.2078247h-6.635132c-.4703369 0-.8398438.3779297-.8398438.8399048v7.4917603c0 .4619141.3695068.8398438.8398438.8398438h40.3144531c.4619751 0 .8398438-.3779297.8398438-.8398438v-7.4917603c0-.4619751-.3778686-.8399048-.8398437-.8399048zm-31.7391968 0c-.0839844-.050354-.2183838-.1595459-.3023682-.361145-.1091919-.2771606-.2519531-1.1254272.8566895-2.9899902.671936-1.1254272 1.4530029-1.6798096 2.3936768-1.7133789h.0839844c2.3012695 0 5.1988525 2.9732056 6.8702393 5.0645142h-9.9022218zm23.4747314-.3863525c-.0755614.2268066-.2267456.3359985-.31073.3863525h-9.9106445c1.6797485-2.0913086 4.5689697-5.0645142 6.8786011-5.0645142h.0840454c.9406738.0252075 1.7217407.5879517 2.3936157 1.7133789 1.0498657 1.763733.9910889 2.6120606.8651123 2.9647828z"/>
+                        <path d="m47.8139648 49.850647v-22.9456177h-13.0853881v23.7855225h12.2454834c.461914 0 .8399047-.3779908.8399047-.8399048z"/>
+                        <path d="m26.951 26.905h6.098v23.786h-6.098z"/>
+                        <path d="m25.2714233 50.6905518v-23.7855225h-13.09375v22.9456177c0 .4619141.3779907.8399048.8399048.8399048z"/>
+                    </svg>
+                </div>
+                <span class="nav-label">Кейсы</span>
+            </div>
+            <div class="nav-item active" data-screen="game">
+                <div class="nav-icon">
+                    <svg enable-background="new 0 0 511.999 511.999" viewBox="0 0 511.999 511.999" xmlns="http://www.w3.org/2000/svg">
+                        <g><g><g>
+                            <path d="m137.695 434.07c-11.712 11.711-52.291 22.006-74.678 26.908-7.136 1.579-13.509-4.794-11.929-11.929 4.903-22.387 15.142-62.967 26.908-74.732 2.233-2.233 4.63-4.14 7.136-5.719l-11.276-11.276c-10.84 2.832-21.08 8.497-29.577 16.994-18.356 18.356-34.424 81.869-42.104 116.838-2.451 11.221 7.517 21.189 18.738 18.738 34.97-7.735 98.427-23.748 116.783-42.105 8.497-8.497 14.162-18.684 17.103-29.468l-11.33-11.384c-1.634 2.504-3.54 4.902-5.774 7.135z"/>
+                            <path d="m14.43 310.26c6.482 6.482 17.103 6.21 23.258-.599l22.278-24.511 30.176-.98c7.245-30.34 21.461-62.967 41.289-95.54l-69.068-.273c-17.212-.054-32.574 10.84-38.129 27.181l-23.368 68.467c-1.961 5.774-.49 12.201 3.868 16.504z"/>
+                            <path d="m227.897 421.868-.981 30.176-24.565 22.332c-6.809 6.155-7.027 16.722-.545 23.204l9.695 9.75c4.358 4.303 10.73 5.774 16.558 3.813l68.469-23.313c16.286-5.556 27.235-20.917 27.181-38.183l-.272-69.068c-32.572 19.828-65.2 33.99-95.54 41.289z"/>
+                            <path d="m96.77 323.846c-5.662-5.662-14.841-5.662-20.503 0s-5.662 14.841 0 20.503l91.422 91.422c5.662 5.662 14.841 5.662 20.503 0s5.662-14.841 0-20.503z"/>
+                            <path d="m325.616 30.23c-38.456 14.543-76.965 36.114-108.776 67.978-70.104 70.103-113.353 150.011-120.434 212.488 2.995 1.253 5.719 3.104 8.061 5.447l91.401 91.401c2.396 2.396 4.194 5.175 5.447 8.116 62.423-7.136 142.439-50.33 212.541-120.433 31.81-31.865 53.434-70.321 67.924-108.885l-.436-.163c-119.484-49.705-147.451-143.392-155.728-155.949zm35.078 193.369c-19.991 19.991-52.291 19.991-72.281 0-19.936-19.936-19.936-52.291 0-72.227 19.991-19.991 52.291-19.991 72.281 0 19.937 19.935 19.937 52.29 0 72.227z"/>
+                            <path d="m482.339.017c-53.689 1.924-105.275 11.937-146.476 26.433 29.274 70.473 79.149 120.347 149.673 149.673 14.74-41.903 24.636-93.305 26.434-146.476.558-16.592-13.04-30.189-29.631-29.63z"/>
+                        </g></g></g>
+                    </svg>
+                </div>
+                <span class="nav-label">Игра</span>
+            </div>
+            <div class="nav-item" data-screen="profile">
+                <div class="nav-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <g id="Glyph">
+                            <circle cx="12" cy="7" r="6"/>
+                            <path d="m16 15h-8a5 5 0 0 0 -5 5 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 5 5 0 0 0 -5-5z"/>
+                        </g>
+                    </svg>
+                </div>
+                <span class="nav-label">Профиль</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно пополнения TON -->
+    <div class="modal-overlay" id="tonModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Пополнение TON</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon">
+                    <svg viewBox="0 0 1920 1920" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(0.000000,1920.000000) scale(0.100000,-0.100000)" fill="#2A7DE1" stroke="none">
+                            <path d="M9230 15348 c-41 -4 -160 -18 -265 -29 -252 -28 -463 -65 -807 -144
+-60 -13 -220 -60 -323 -93 -512 -168 -969 -391 -1440 -705 -223 -149 -566
+-415 -559 -435 2 -7 -1 -10 -7 -7 -5 4 -31 -12 -57 -36 -426 -386 -807 -839
+-1056 -1255 -17 -27 -54 -89 -84 -139 -101 -167 -299 -571 -368 -748 -20 -51
+-41 -105 -49 -122 -47 -110 -154 -444 -190 -595 -95 -398 -139 -680 -169
+-1075 -2 -27 -7 -57 -10 -66 -14 -32 0 -648 17 -799 83 -714 212 -1228 449
+-1780 196 -457 540 -1016 862 -1398 123 -146 207 -237 407 -441 228 -233 630
+-551 932 -738 20 -13 54 -34 75 -47 118 -74 219 -131 407 -226 597 -304 1179
+-486 1810 -564 110 -14 261 -33 335 -43 196 -25 722 -25 950 0 325 36 586 78
+818 133 56 13 113 26 125 28 159 30 676 207 892 306 649 295 1210 680 1719
+1180 213 210 370 385 360 402 -4 6 -3 8 4 5 29 -18 358 433 541 741 392 659
+664 1453 760 2218 39 308 46 418 46 729 0 380 -29 686 -100 1060 -43 223 -75
+360 -126 540 -73 256 -218 651 -232 632 -6 -8 -7 -6 -3 6 3 9 -6 43 -20 75
+-54 121 -208 425 -261 514 -30 51 -67 113 -81 138 -49 87 -272 411 -363 527
+-105 135 -220 273 -294 353 -91 100 -409 415 -490 486 -104 92 -311 260 -344
+278 -9 5 -25 18 -36 28 -27 26 -274 194 -370 253 -317 193 -617 342 -925 459
+-69 26 -145 56 -170 66 -53 21 -286 94 -385 121 -383 104 -716 162 -1200 208
+-129 13 -617 12 -725 -1z m834 -503 c311 -27 615 -84 949 -176 98 -27 184 -46
+190 -42 7 3 8 2 4 -2 -4 -5 48 -28 115 -51 204 -70 236 -83 418 -166 423 -192
+757 -393 1107 -665 58 -45 110 -80 114 -77 5 3 7 -1 5 -8 -3 -7 31 -42 76 -78
+207 -166 642 -633 788 -846 8 -12 58 -84 111 -160 437 -632 724 -1349 858
+-2141 76 -447 82 -1094 15 -1573 -57 -409 -202 -936 -353 -1280 -77 -178 -106
+-241 -161 -350 -158 -315 -428 -731 -619 -955 -24 -27 -52 -61 -63 -75 -73
+-88 -183 -206 -322 -344 -464 -458 -946 -787 -1556 -1064 -134 -61 -432 -178
+-465 -182 -3 0 -24 -8 -47 -16 -71 -25 -385 -111 -511 -139 -382 -85 -642
+-110 -1127 -110 -468 0 -722 26 -1110 111 -123 27 -437 113 -508 138 -23 8
+-43 15 -45 15 -4 0 -26 8 -192 69 -842 314 -1611 867 -2211 1592 -275 331
+-555 784 -726 1175 -22 49 -46 104 -53 120 -147 326 -305 900 -359 1300 -37
+279 -41 343 -40 745 0 467 15 632 85 990 66 335 210 811 314 1035 7 17 31 71
+53 120 144 328 340 661 586 995 226 307 529 626 865 910 138 117 482 360 636
+450 22 12 83 48 135 78 52 31 171 92 263 137 92 44 164 85 160 90 -4 4 -2 5 5
+1 7 -4 38 5 70 19 81 37 291 118 394 151 48 15 84 32 81 38 -3 5 -1 6 5 2 6
+-3 67 9 135 29 290 81 504 127 742 159 66 9 136 19 155 21 19 3 96 8 170 11
+74 4 137 9 140 12 5 5 652 -6 724 -13z"/>
+                            <path d="M7819 11539 c-424 -62 -675 -499 -523 -908 14 -35 75 -152 138 -260
+62 -108 184 -320 271 -471 87 -151 219 -381 293 -510 201 -350 971 -1696 1193
+-2085 134 -234 208 -354 239 -385 49 -49 99 -70 170 -70 113 0 179 52 276 220
+33 58 103 177 154 265 51 88 101 174 110 190 9 17 153 264 320 550 166 286
+440 756 608 1045 167 289 360 620 427 735 68 116 171 293 231 395 189 324 211
+381 221 560 20 359 -199 654 -537 725 -62 13 -299 15 -1803 14 -953 -1 -1757
+-5 -1788 -10z m1531 -1984 c0 -822 -3 -1495 -7 -1495 -5 0 -53 80 -109 178
+-257 451 -1127 1969 -1338 2332 -91 158 -138 248 -142 277 -11 77 29 152 100
+184 39 18 82 19 769 19 l727 0 0 -1495z m2019 1462 c52 -35 80 -92 81 -163 0
+-72 -15 -108 -115 -279 -49 -83 -97 -166 -108 -185 -26 -46 -321 -553 -407
+-700 -37 -63 -93 -160 -125 -215 -32 -55 -88 -152 -125 -215 -37 -63 -93 -160
+-125 -215 -32 -55 -88 -152 -125 -215 -88 -150 -276 -472 -309 -531 -83 -145
+-147 -249 -153 -249 -5 0 -8 675 -8 1500 l0 1500 738 -2 738 -3 43 -28z"/>
+                        </g>
+                    </svg>
+                </div>
+                <p class="modal-label">Введите сумму в TON</p>
+                <input type="number" id="tonAmount" class="modal-input" placeholder="0.00" min="0.1" step="0.1" value="1.0">
+                <p class="modal-hint">Минимальная сумма: 0.1 TON</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button cancel" id="cancelModal">Отмена</button>
+                <button class="modal-button confirm" id="confirmModal">Пополнить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно настроек (Coming soon) -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Настройки</h3>
+                <button class="modal-close" id="closeSettingsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-item">
+                    <span class="settings-label">Coming soon</span>
+                    <p style="color: var(--text-muted); font-size: 14px; text-align: center;">Новые функции уже в разработке</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно открытия кейса (больше не используется, но оставим на всякий случай) -->
+    <div class="modal-overlay" id="caseOpenModal" style="display: none;">
+        <!-- пустое, не используется -->
+    </div>
+
+    <!-- Модальное окно результата кейса (больше не используется) -->
+    <div class="modal-overlay" id="caseResultModal" style="display: none;">
+        <!-- пустое, не используется -->
+    </div>
+
+    <!-- Модальное окно уведомления о новом уровне -->
+    <div class="modal-overlay" id="levelUpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Новый уровень!</h3>
+                <button class="modal-close" id="closeLevelUpModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="level-up-icon">⬆️</div>
+                <p class="level-up-text" id="levelUpText">Поздравляем! Вы достигли уровня <span id="newLevel">2</span>!</p>
+                <p class="level-up-reward">Вы получили бесплатный обычный кейс!</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-button confirm" id="closeLevelUp">Отлично</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно для ставок -->
+    <div class="bet-modal-overlay" id="betModal" style="display: none;">
+        <div class="bet-modal-content">
+            <div class="bet-modal-header">
+                <h3>Сделать ставку</h3>
+                <button class="bet-modal-close" id="closeBetModal">&times;</button>
+            </div>
+            <div class="bet-modal-body">
+                <div class="bet-amount-modal">
+                    <span class="bet-label-modal">Сумма ставки</span>
+                    <div class="bet-controls-modal">
+                        <button class="bet-btn-modal" id="modalDecreaseBet">−</button>
+                        <input type="number" id="modalBetInput" class="bet-input-modal" value="10" min="1" max="10000">
+                        <button class="bet-btn-modal" id="modalIncreaseBet">+</button>
+                    </div>
+                </div>
+                <div class="auto-cashout-modal">
+                    <label class="auto-label-modal">
+                        <span class="toggle-switch-modal">
+                            <input type="checkbox" id="modalAutoCashoutCheck">
+                            <span class="toggle-slider-modal"></span>
+                        </span>
+                        <span class="auto-text-modal">Авто-кэш на</span>
+                    </label>
+                    <input type="number" id="modalAutoCashoutInput" class="auto-input-modal" value="2.0" min="1.01" step="0.1">
+                </div>
+                <button class="modal-action-btn" id="modalGameActionBtn">
+                    <span id="modalActionBtnText">Сделать ставку</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
